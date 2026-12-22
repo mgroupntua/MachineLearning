@@ -2,9 +2,12 @@ namespace MGroup.MachineLearning.TensorFlow.NeuralNetworks
 {
 	using System;
 	using System.IO;
+	using System.Text.Json;
 
 	using MGroup.MachineLearning.Preprocessing;
 	using MGroup.MachineLearning.TensorFlow.KerasLayers;
+	using MGroup.MachineLearning.Utilities;
+
 	using Tensorflow;
 	using Tensorflow.Keras.Engine;
 	using Tensorflow.Keras.Losses;
@@ -165,35 +168,22 @@ namespace MGroup.MachineLearning.TensorFlow.NeuralNetworks
 
 			using (Stream stream = File.Open(normalizationPath, false ? FileMode.Append : FileMode.Create))
 			{
-				var binaryFormatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
-				binaryFormatter.Serialize(stream, new INormalization[] { NormalizationX, NormalizationY });
+				JsonSerializer.Serialize(stream, new INormalization[] { NormalizationX, NormalizationY });
 			}
 
 			using (Stream stream = File.Open(netPath, false ? FileMode.Append : FileMode.Create))
 			{
-				var binaryFormatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
-				binaryFormatter.Serialize(stream, NeuralNetworkLayer);
+				JsonSerializer.Serialize(stream, NeuralNetworkLayer);
 			}
 		}
 
 		public void LoadNetwork(string netPath, string weightsPath, string normalizationPath)
 		{
-			using (Stream stream = File.Open(normalizationPath, FileMode.Open))
-			{
-				var binaryFormatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
-				var Normalization = (INormalization[])binaryFormatter.Deserialize(stream);
-				NormalizationX = Normalization[0];
-				NormalizationY = Normalization[1];
-			}
-
-			using (Stream stream = File.Open(netPath, FileMode.Open))
-			{
-				var binaryFormatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
-				NeuralNetworkLayer = (INetworkLayer[])binaryFormatter.Deserialize(stream);
-			}
+			NormalizationX = SerializationUtilities.LoadObjects<INormalization>(normalizationPath)[0];
+			NormalizationY = SerializationUtilities.LoadObjects<INormalization>(normalizationPath)[1];
+			NeuralNetworkLayer = SerializationUtilities.LoadObjects<INetworkLayer>(netPath);
 
 			CreateModel();
-
 			model.load_weights(weightsPath);
 		}
 

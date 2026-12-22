@@ -11,10 +11,10 @@ namespace MGroup.MachineLearning.Preprocessing
     [Serializable]
 	public class MinMaxNormalization : INormalization
 	{
-		public double[] MinValuePerDirection { get; private set; }
-		public double[] MaxValuePerDirection { get; private set; }
-		public NormalizationDirection NormalizationDirection { get; private set; }
-        public double[] ScalingRatio { get; private set; }
+		public double[] MinValuePerDirection { get; set; }
+		public double[] MaxValuePerDirection { get; set; }
+		public NormalizationDirection NormalizationDirection { get; set; }
+        public double[] ScalingRatio { get; set; }
 
         public void Initialize(double[,] data, NormalizationDirection direction)
 		{

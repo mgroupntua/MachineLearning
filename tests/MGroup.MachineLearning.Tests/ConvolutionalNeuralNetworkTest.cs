@@ -9,6 +9,8 @@ using Tensorflow;
 using System.Runtime.Serialization.Formatters.Binary;
 using System.IO;
 using System.Reflection;
+using System.Text.Json;
+using MGroup.MachineLearning.Utilities;
 
 namespace MGroup.MachineLearning.Tests
 {
@@ -86,29 +88,10 @@ namespace MGroup.MachineLearning.Tests
 			var testX = new double[100, 28, 28, 1];
 			var testY = new double[100,1];
 
-			using (Stream stream = File.Open(trainXName, FileMode.Open))
-			{
-				var binaryFormatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
-				trainX = (double[,,,])binaryFormatter.Deserialize(stream);
-			}
-
-			using (Stream stream = File.Open(trainYName, FileMode.Open))
-			{
-				var binaryFormatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
-				trainY = (double[,])binaryFormatter.Deserialize(stream);
-			}
-
-			using (Stream stream = File.Open(testXName, FileMode.Open))
-			{
-				var binaryFormatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
-				testX = (double[,,,])binaryFormatter.Deserialize(stream);
-			}
-
-			using (Stream stream = File.Open(testYName, FileMode.Open))
-			{
-				var binaryFormatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
-				testY = (double[,])binaryFormatter.Deserialize(stream);
-			}
+			trainX = SerializationUtilities.DeserializeArray4D(trainXName);
+			trainY = SerializationUtilities.DeserializeArray2D(trainYName);
+			testX = SerializationUtilities.DeserializeArray4D(testXName);
+			testY = SerializationUtilities.DeserializeArray2D(testYName);
 
 			return (trainX, trainY, testX, testY);
 		}

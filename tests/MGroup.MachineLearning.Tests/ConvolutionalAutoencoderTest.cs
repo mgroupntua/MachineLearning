@@ -1,14 +1,20 @@
 using System;
-using Xunit;
-using static Tensorflow.KerasApi;
-using static Tensorflow.Binding;
-using MGroup.MachineLearning.TensorFlow.NeuralNetworks;
-using MGroup.MachineLearning.Preprocessing;
-using MGroup.MachineLearning.TensorFlow.KerasLayers;
-using Tensorflow;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.IO;
 using System.Reflection;
+using System.Runtime.Serialization.Formatters.Binary;
+using System.Text.Json;
+
+using MGroup.MachineLearning.Preprocessing;
+using MGroup.MachineLearning.TensorFlow.KerasLayers;
+using MGroup.MachineLearning.TensorFlow.NeuralNetworks;
+using MGroup.MachineLearning.Utilities;
+
+using Tensorflow;
+
+using Xunit;
+
+using static Tensorflow.Binding;
+using static Tensorflow.KerasApi;
 
 namespace MGroup.MachineLearning.Tests
 {
@@ -80,17 +86,8 @@ namespace MGroup.MachineLearning.Tests
 			var trainX = new double[200, 28, 28, 1];
 			var testX = new double[100, 28, 28, 1];
 
-			using (Stream stream = File.Open(trainXName, FileMode.Open))
-			{
-				var binaryFormatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
-				trainX = (double[,,,])binaryFormatter.Deserialize(stream);
-			}
-
-			using (Stream stream = File.Open(testXName, FileMode.Open))
-			{
-				var binaryFormatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
-				testX = (double[,,,])binaryFormatter.Deserialize(stream);
-			}
+			trainX = SerializationUtilities.DeserializeArray4D(trainXName);
+			testX = SerializationUtilities.DeserializeArray4D(testXName);
 
 			return (trainX, testX);
 		}

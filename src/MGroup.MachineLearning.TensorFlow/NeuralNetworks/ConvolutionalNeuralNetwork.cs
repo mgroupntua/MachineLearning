@@ -2,6 +2,7 @@ namespace MGroup.MachineLearning.TensorFlow.NeuralNetworks
 {
 	using System;
 	using System.IO;
+	using System.Text.Json;
 
 	using MGroup.MachineLearning.Preprocessing;
 	using MGroup.MachineLearning.TensorFlow.KerasLayers;
@@ -234,14 +235,12 @@ namespace MGroup.MachineLearning.TensorFlow.NeuralNetworks
 
 			using (Stream stream = File.Open(normalizationPath, false ? FileMode.Append : FileMode.Create))
 			{
-				var binaryFormatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
-				binaryFormatter.Serialize(stream, new INormalization[] { NormalizationX, NormalizationY });
+				JsonSerializer.Serialize(stream, new INormalization[] { NormalizationX, NormalizationY });
 			}
 
 			using (Stream stream = File.Open(netPath, false ? FileMode.Append : FileMode.Create))
 			{
-				var binaryFormatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
-				binaryFormatter.Serialize(stream, NeuralNetworkLayer);
+				JsonSerializer.Serialize(stream, NeuralNetworkLayer);
 			}
 		}
 
@@ -249,16 +248,14 @@ namespace MGroup.MachineLearning.TensorFlow.NeuralNetworks
 		{
 			using (Stream stream = File.Open(normalizationPath, FileMode.Open))
 			{
-				var binaryFormatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
-				var Normalization = (INormalization[])binaryFormatter.Deserialize(stream);
+				var Normalization = JsonSerializer.Deserialize<INormalization[]>(stream);
 				NormalizationX = Normalization[0];
 				NormalizationY = Normalization[1];
 			}
 
 			using (Stream stream = File.Open(netPath, FileMode.Open))
 			{
-				var binaryFormatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
-				NeuralNetworkLayer = (INetworkLayer[])binaryFormatter.Deserialize(stream);
+				NeuralNetworkLayer = JsonSerializer.Deserialize< INetworkLayer[]>(stream);
 			}
 
 			CreateModel();

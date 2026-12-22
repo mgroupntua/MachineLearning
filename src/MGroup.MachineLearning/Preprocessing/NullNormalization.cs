@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace MGroup.MachineLearning.Preprocessing
 {
@@ -8,7 +8,7 @@ namespace MGroup.MachineLearning.Preprocessing
     [Serializable]
 	public class NullNormalization : INormalization
 	{
-		public double[] ScalingRatio { get; private set; }
+		public double[] ScalingRatio { get; set; }
 
 		public void Initialize(double[,] data, NormalizationDirection direction)
 		{

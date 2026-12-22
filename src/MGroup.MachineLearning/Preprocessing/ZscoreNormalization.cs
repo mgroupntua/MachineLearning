@@ -10,9 +10,9 @@ namespace MGroup.MachineLearning.Preprocessing
     [Serializable]
 	public class ZScoreNormalization : INormalization
 	{
-		public double[] MeanValuePerDirection { get; private set; }
-		public double[] StandardDeviationPerDirection { get; private set; }
-        public NormalizationDirection NormalizationDirection { get; private set; }
+		public double[] MeanValuePerDirection { get; set; }
+		public double[] StandardDeviationPerDirection { get; set; }
+        public NormalizationDirection NormalizationDirection { get; set; }
 
         public double[] ScalingRatio => StandardDeviationPerDirection;
 
